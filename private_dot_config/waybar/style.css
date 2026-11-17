@@ -106,6 +106,7 @@ button:hover {
 #idle_inhibitor,
 #scratchpad,
 #custom-cash,
+#custom-pacman,
 #mpd {
     padding: 0 10px;
     color: #f0f0ff;
@@ -325,4 +326,11 @@ label:focus {
 
 #custom-cash.history-alert{
     color:#07e229;
+}
+
+#custom-pacman{
+    margin-left:4pt;
+}
+#custom-pacman.warning{
+    color:#ff225a;
 }

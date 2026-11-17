@@ -1,14 +1,13 @@
 {
-	"layer": "top", // Waybar at top layer
-	"height": 28, // Waybar height (to be removed for auto height)
+	"layer": "top",
+	"height": 28,
 	"margin-top": 2,
 	"margin-left": 4,
 	"margin-right": 4,
-	"spacing": 0, // Gaps between modules (4px)
+	"spacing": 0,
 	"modules-left": ["niri/workspaces"],
 	"modules-center": ["clock"],
-	"modules-right": ["tray","custom/cash","cpu","memory","battery","pulseaudio"],
-	// Modules configuration
+	"modules-right": ["tray","custom/cash","custom/pacman","cpu","memory","battery","pulseaudio"],
 	"niri/workspaces": {
 		"all-outputs": true,
 		"format": "{icon}",
@@ -65,7 +64,6 @@
 		"format": "{}% "
 	},
 	"pulseaudio": {
-		//"scroll-step": 1,
 		"format": "{volume}% {icon}",
 		"format-bluetooth": "{volume}% {icon}",
 		"format-bluetooth-muted": "{volume}% 󰝟 {icon}",
@@ -90,6 +88,12 @@
 		"interval": 1,
 		"return-type": "json",
 		"exec":"~/.cargo/bin/cash-rate-logger -c ~/.config/cash-rate-logger.toml --waybar"
-		//"exec": "/tmp/a.sh"
+	},
+	"custom/pacman": {
+		"format": "{text} ",
+		"tooltip":true,
+		"interval": 300,
+		"return-type":"json",
+		"exec": "~/.local/bin/pacman-check.sh"
 	}
 }
