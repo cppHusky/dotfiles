@@ -7,7 +7,7 @@
 	"spacing": 0,
 	"modules-left": ["niri/workspaces"],
 	"modules-center": ["clock"],
-	"modules-right": ["tray","custom/cash","custom/pacman","cpu","memory","battery","pulseaudio"],
+	"modules-right": ["tray","custom/fx","custom/pacman","cpu","memory","battery","pulseaudio"],
 	"niri/workspaces": {
 		"all-outputs": true,
 		"format": "{icon}",
@@ -81,13 +81,12 @@
 		},
 		"on-click": "pavucontrol"
 	},
-	"custom/cash": {
-		"format":"{icon}",
-		"format-icons":"",
+	"custom/fx": {
+		"format":"",
 		"tooltip":true,
-		"interval": 1,
+		"interval": 60,
 		"return-type": "json",
-		"exec":"~/.cargo/bin/cash-rate-logger -c ~/.config/cash-rate-logger.toml --waybar"
+		"exec":"~/.cargo/bin/fx-logger -c ~/.config/fx-logger.toml -s waybar"
 	},
 	"custom/pacman": {
 		"format": "{text} ",

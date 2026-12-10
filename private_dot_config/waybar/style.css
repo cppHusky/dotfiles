@@ -105,7 +105,7 @@ button:hover {
 #mode,
 #idle_inhibitor,
 #scratchpad,
-#custom-cash,
+#custom-fx,
 #custom-pacman,
 #mpd {
     padding: 0 10px;
@@ -324,7 +324,7 @@ label:focus {
 	background-color: transparent;
 }
 
-#custom-cash.history-alert{
+#custom-fx.history-alert{
     color:#07e229;
 }
 
