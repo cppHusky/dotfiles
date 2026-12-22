@@ -1,43 +1,34 @@
 {
 	"$schema":"https://opencode.ai/config.json",
-	"autoupdate":false,
-	"default_agent": "plan",
-	"permission":{
-		"bash":{
-			"*":"allow",
-			"git *":"ask",
-			"git diff *":"allow",
-			"git log *":"allow",
-			"git show *":"allow",
-			"git ls-files *":"allow",
-			"git ls-remote *":"allow",
-			"git status *":"allow",
-			"git rev-parse *":"allow"
-		},
-		"edit":{
-			".git/*":"deny",
-			"opencode.json":"deny"
-		},
-		"external_directory":{
-			"*":"ask",
-			"/tmp/**":"allow"
-		},
-		"glob":"allow",
-		"grep":"allow",
-		"list":"allow",
-		"question":"allow",
-		"read":{
-			"*":"allow",
-			"*.dev.vars":"deny",
-			"*.env*":"deny",
-			"*.env.example":"allow",
-			"*.secret":"deny"
-		},
-		"skill":"ask",
-		"webfetch":"allow",
-		"websearch":"allow"
-	},
-	"plugin":[
-		"opencode-wakatime"
+	"update":"disable",
+	"default_agent":"plan",
+	"permissions":[
+		{"action":"glob","resource":"*","effect":"allow"},
+		{"action":"grep","resource":"*","effect":"allow"},
+		{"action":"question","resource":"*","effect":"allow"},
+		{"action":"skill","resource":"*","effect":"allow"},
+		{"action":"webfetch","effect":"allow"},
+		{"action":"websearch","effect":"allow"},
+		{"action":"external_directory","resource":"/tmp/*","effect":"allow"},
+		{"action":"read","resource":"*.dev.vars*","effect":"deny"},
+		{"action":"read","resource":"*.env*","effect":"deny"},
+		{"action":"read","resource":"*.dev.vars*.example","effect":"deny"},
+		{"action":"read","resource":"*.env*.example","effect":"deny"},
+		{"action":"read","resource":".secret","effect":"deny"},
+		{"action":"shell","resource":"git *","effect":"ask"},
+		{"action":"shell","resource":"git diff *","effect":"allow"},
+		{"action":"shell","resource":"git log *","effect":"allow"},
+		{"action":"shell","resource":"git show *","effect":"allow"},
+		{"action":"shell","resource":"git ls-files *","effect":"allow"},
+		{"action":"shell","resource":"git ls-remote *","effect":"allow"},
+		{"action":"shell","resource":"git status *","effect":"allow"},
+		{"action":"shell","resource":"git rev-parse *","effect":"allow"},
+		{"action":"edit","resource":".git/*","effect":"deny"},
+		{"action":"edit","resource":".opencode/*","effect":"deny"},
+		{"action":"edit","resource":"opencode.json","effect":"deny"},
+		{"action":"edit","resource":"opencode.jsonc","effect":"deny"}
+	],
+	"plugins":[
+		"@wakatime/opencode-wakatime"
 	]
 }
