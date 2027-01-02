@@ -134,7 +134,7 @@ layout {
         // Fixed sets the width in logical pixels exactly.
         // fixed 1920
     }
-    // empty-workspace-above-first
+    empty-workspace-above-first
     always-center-single-column
 
     // You can also customize the heights that "switch-preset-window-height" (Super+Shift+R) toggles between.
